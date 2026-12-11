@@ -1,3 +1,19 @@
+# MCD spaces of equal order are weakly similar
+
+## Original statement
+
+Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\to Y$ is a bijection $\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\Phi x,\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar.
+
+## Source or original work
+
+The cited manuscript, version 3.
+
+## Definitions and assumptions
+
+$X$ MCD; $X,Y$ finite nonempty ultrametric.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
