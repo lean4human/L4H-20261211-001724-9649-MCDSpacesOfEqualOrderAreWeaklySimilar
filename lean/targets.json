@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001724-9649-MCDSpacesOfEqualOrderAreWeaklySimilar",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\\to Y$ is a bijection $\\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar.",
+          "title": "MCD spaces of equal order are weakly similar",
+          "value": "It shows that the MCD spaces of a given order form a single weak-similarity class, which proves a conjecture of Dovgoshey–Rovenska.\n\nBy the cited theorem every MCD space has a perfect binary representing tree with level-constant labels. Two MCD spaces of equal order thus share the tree, and the unique increasing bijection of the ordered labels gives a weak similarity. Conversely a weak similarity preserves the cardinality of the center, hence the MCD condition and the order."
+        },
+        "zh": {
+          "statement": "设 $X,Y$ 为非空有限超度量空间，且 $X$ 为 MCD（$|X|=2^{|C(X)|-1}$）。从 $X$ 到 $Y$ 的弱相似是一个双射 $\\Phi$ 连同距离集之间的严格递增双射 $f$，使得 $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$；等价地，是保持点对距离严格大小关系的双射。则 $Y$ 为 MCD 且 $|Y|=|X|$，当且仅当 $X$ 与 $Y$ 弱相似。",
+          "title": "同阶的 MCD 空间弱相似",
+          "value": "它表明给定阶数的 MCD 空间构成单一的弱相似类，从而证明了 Dovgoshey–Rovenska 的一个猜想。\n\n由所引定理，每个 MCD 空间都有各层标号为常数的完美二叉表示树。因此同阶的两个 MCD 空间共享同一棵树，将有序标号用唯一的递增双射对应即得弱相似。反之，弱相似保持中心的基数，因而保持 MCD 条件与阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 397–402",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang, as a consequence of Theorem 4.1 of Dovgoshey, Jaiswal, Kainth, Kaur and Rovenska. It proves Conjecture 4.2 of Dovgoshey–Rovenska (arXiv:2603.25850).",
+        "revision": "4f8765dd4c84952e9ed642f4bed04b462ccac643",
+        "sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357"
+      },
+      "state": "preparing",
+      "target_digest": "c2757627fed371768157fae443c9bd91ba2e747388f19ca539255b36a7817fd4"
+    }
+  }
 }
