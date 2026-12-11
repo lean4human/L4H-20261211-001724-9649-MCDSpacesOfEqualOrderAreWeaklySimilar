@@ -24,6 +24,30 @@
           "value": "它表明给定阶数的 MCD 空间构成单一的弱相似类，从而证明了 Dovgoshey–Rovenska 的一个猜想。\n\n由所引定理，每个 MCD 空间都有各层标号为常数的完美二叉表示树。因此同阶的两个 MCD 空间共享同一棵树，将有序标号用唯一的递增双射对应即得弱相似。反之，弱相似保持中心的基数，因而保持 MCD 条件与阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "Singletons: trivially weakly similar.",
+        "correspondence": {
+          "conclusion": "The equivalence.",
+          "correspondence": "WeaklySimilar is defined as a bijection preserving the strict order of pair distances in both directions. That is equivalent to the standard definition (a bijection Φ plus a strictly increasing f between distance sets with d(Φx,Φy) = f(d(x,y))), because equal distances must map to equal distances. Given X MCD, the iff '(Y MCD ∧ |Y| = |X|) ↔ X, Y weakly similar' combines the source's forward sentence (equal-order MCD spaces are weakly similar) with its converse (a weak similarity preserves |C|). The added nonemptiness only removes the degenerate empty type.",
+          "definitions": "MCD: finite ultrametric with $|X|=2^{|C(X)|-1}$. Weak similarity $X\\to Y$: a bijection $\\Phi$ and a strictly increasing bijection $f$ between distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently a bijection preserving the strict order between distances of pairs.",
+          "hypotheses": "$X$ MCD; $X,Y$ finite nonempty ultrametric.",
+          "reviewer": "site-review-41g8qFmXcNj5TNub7cL5tmZJTyMNY4OulURmJx7mFac",
+          "scope": "Original curated target direct-2de46f46a653af548491aa1e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\\to Y$ is a bijection $\\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar."
+        },
+        "dependencies": "Theorem 4.1 of Dovgoshey et al. (perfect binary representing tree with level-constant labels).",
+        "domains": "$X,Y$ nonempty finite ultrametric spaces.",
+        "evidence": {
+          "audit_sha256": "ae3b22a26f9edc168f598b6f7d6ba9247814192f9176a33360347bfb86d7ff6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "baacfcdd2d4d659e6bbb04359b640ecfba9204ca34afce3ae141fabf37064b64"
+        },
+        "nonvacuity": "Two MCD spaces of order $2^h$ with different level labels, e.g. the 4-point space of Theorem 1 and the same tree with labels 1, 3.",
+        "preparer": "site-publication-4f8765dd4c84952e9ed642f4bed04b462ccac643",
+        "reviewer": "site-review-41g8qFmXcNj5TNub7cL5tmZJTyMNY4OulURmJx7mFac",
+        "source_sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357",
+        "target_digest": "c2757627fed371768157fae443c9bd91ba2e747388f19ca539255b36a7817fd4"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "4f8765dd4c84952e9ed642f4bed04b462ccac643",
         "sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2757627fed371768157fae443c9bd91ba2e747388f19ca539255b36a7817fd4"
     }
   }
