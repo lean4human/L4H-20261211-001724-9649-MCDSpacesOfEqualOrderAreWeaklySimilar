@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\\to Y$ is a bijection $\\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Center of distances (note.tex, Section 1):\n-- C(X) = {t ≥ 0 : for every x ∈ X there is y ∈ X with d(x,y) = t}.\ndef centerOfDistances (X : Type) [MetricSpace X] : Set ℝ :=\n  {t | 0 ≤ t ∧ ∀ x : X, ∃ y : X, dist x y = t}\n\n-- MCD (note.tex, Section 6): a finite ultrametric space with |X| = 2^{|C(X)|-1}.\ndef IsMCD (X : Type) [MetricSpace X] [Fintype X] : Prop :=\n  Fintype.card X = 2 ^ ((centerOfDistances X).ncard - 1)\n\n-- Weak similarity X → Y: a bijection Φ together with a strictly increasing map of\n-- distance sets f with d(Φx,Φy) = f(d(x,y)); equivalently a bijection that\n-- preserves the strict order of distances between pairs.\ndef WeaklySimilar (X Y : Type) [MetricSpace X] [MetricSpace Y] : Prop :=\n  ∃ Φ : X ≃ Y, ∀ x y x' y' : X,\n    dist x y < dist x' y' ↔ dist (Φ x) (Φ y) < dist (Φ x') (Φ y')\n\n-- Section 6 consequence (Conjecture 4.2 of Dovgoshey--Rovenska, arXiv:2603.25850):\n-- for an MCD space X and a finite ultrametric space Y, Y is MCD with |Y| = |X|\n-- iff X and Y are weakly similar.\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [MetricSpace X] [Fintype X] [IsUltrametricDist X] [Nonempty X]\n    (Y : Type) [MetricSpace Y] [Fintype Y] [IsUltrametricDist Y] [Nonempty Y],\n    IsMCD X →\n      ((IsMCD Y ∧ Fintype.card Y = Fintype.card X) ↔ WeaklySimilar X Y)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4f8765dd4c84952e9ed642f4bed04b462ccac643",
+  "reading": {
+    "en": {
+      "contribution": "By the cited theorem every MCD space has a perfect binary representing tree with level-constant labels. Two MCD spaces of equal order thus share the tree, and the unique increasing bijection of the ordered labels gives a weak similarity. Conversely a weak similarity preserves the cardinality of the center, hence the MCD condition and the order.",
+      "credit": "Haobo Ma and Wenlin Zhang, as a consequence of Theorem 4.1 of Dovgoshey, Jaiswal, Kainth, Kaur and Rovenska. It proves Conjecture 4.2 of Dovgoshey–Rovenska (arXiv:2603.25850).",
+      "motivation": "It shows that the MCD spaces of a given order form a single weak-similarity class, which proves a conjecture of Dovgoshey–Rovenska.",
+      "statement": "Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\\to Y$ is a bijection $\\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar.",
+      "title": "MCD spaces of equal order are weakly similar"
+    },
+    "zh": {
+      "contribution": "由所引定理，每个 MCD 空间都有各层标号为常数的完美二叉表示树。因此同阶的两个 MCD 空间共享同一棵树，将有序标号用唯一的递增双射对应即得弱相似。反之，弱相似保持中心的基数，因而保持 MCD 条件与阶数。",
+      "credit": "Haobo Ma 与 Wenlin Zhang，作为 Dovgoshey、Jaiswal、Kainth、Kaur 与 Rovenska 定理 4.1 的推论。证明了 Dovgoshey–Rovenska 的猜想 4.2（arXiv:2603.25850）。",
+      "motivation": "它表明给定阶数的 MCD 空间构成单一的弱相似类，从而证明了 Dovgoshey–Rovenska 的一个猜想。",
+      "statement": "设 $X,Y$ 为非空有限超度量空间，且 $X$ 为 MCD（$|X|=2^{|C(X)|-1}$）。从 $X$ 到 $Y$ 的弱相似是一个双射 $\\Phi$ 连同距离集之间的严格递增双射 $f$，使得 $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$；等价地，是保持点对距离严格大小关系的双射。则 $Y$ 为 MCD 且 $|Y|=|X|$，当且仅当 $X$ 与 $Y$ 弱相似。",
+      "title": "同阶的 MCD 空间弱相似"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001724-9649-MCDSpacesOfEqualOrderAreWeaklySimilar",
+  "review_scope": {
+    "boundary_cases": "Singletons: trivially weakly similar.",
+    "correspondence": {
+      "conclusion": "The equivalence.",
+      "correspondence": "WeaklySimilar is defined as a bijection preserving the strict order of pair distances in both directions. That is equivalent to the standard definition (a bijection Φ plus a strictly increasing f between distance sets with d(Φx,Φy) = f(d(x,y))), because equal distances must map to equal distances. Given X MCD, the iff '(Y MCD ∧ |Y| = |X|) ↔ X, Y weakly similar' combines the source's forward sentence (equal-order MCD spaces are weakly similar) with its converse (a weak similarity preserves |C|). The added nonemptiness only removes the degenerate empty type.",
+      "definitions": "MCD: finite ultrametric with $|X|=2^{|C(X)|-1}$. Weak similarity $X\\to Y$: a bijection $\\Phi$ and a strictly increasing bijection $f$ between distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently a bijection preserving the strict order between distances of pairs.",
+      "hypotheses": "$X$ MCD; $X,Y$ finite nonempty ultrametric.",
+      "reviewer": "site-review-41g8qFmXcNj5TNub7cL5tmZJTyMNY4OulURmJx7mFac",
+      "scope": "Original curated target direct-2de46f46a653af548491aa1e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $X,Y$ be nonempty finite ultrametric spaces with $X$ MCD ($|X|=2^{|C(X)|-1}$). A weak similarity $X\\to Y$ is a bijection $\\Phi$ together with a strictly increasing bijection $f$ between the distance sets with $d_Y(\\Phi x,\\Phi y)=f(d_X(x,y))$; equivalently, a bijection preserving the strict order between distances of pairs. Then $Y$ is MCD with $|Y|=|X|$ if and only if $X$ and $Y$ are weakly similar."
+    },
+    "dependencies": "Theorem 4.1 of Dovgoshey et al. (perfect binary representing tree with level-constant labels).",
+    "domains": "$X,Y$ nonempty finite ultrametric spaces.",
+    "nonvacuity": "Two MCD spaces of order $2^h$ with different level labels, e.g. the 4-point space of Theorem 1 and the same tree with labels 1, 3.",
+    "preparer": "site-publication-4f8765dd4c84952e9ed642f4bed04b462ccac643",
+    "reviewer": "site-review-41g8qFmXcNj5TNub7cL5tmZJTyMNY4OulURmJx7mFac",
+    "source_sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357",
+    "target_digest": "c2757627fed371768157fae443c9bd91ba2e747388f19ca539255b36a7817fd4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 397–402",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang, as a consequence of Theorem 4.1 of Dovgoshey, Jaiswal, Kainth, Kaur and Rovenska. It proves Conjecture 4.2 of Dovgoshey–Rovenska (arXiv:2603.25850).",
+    "revision": "4f8765dd4c84952e9ed642f4bed04b462ccac643",
+    "sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357"
+  },
+  "source_digest": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357",
+  "sources": {
+    "README.md": {
+      "sha256": "04f9ed39f5c86bb2327c842cef3c24b02f856b5fdb8937a2fd04a5e241943357"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Center of distances (note.tex, Section 1):\n-- C(X) = {t ≥ 0 : for every x ∈ X there is y ∈ X with d(x,y) = t}.\ndef centerOfDistances (X : Type) [MetricSpace X] : Set ℝ :=\n  {t | 0 ≤ t ∧ ∀ x : X, ∃ y : X, dist x y = t}\n\n-- MCD (note.tex, Section 6): a finite ultrametric space with |X| = 2^{|C(X)|-1}.\ndef IsMCD (X : Type) [MetricSpace X] [Fintype X] : Prop :=\n  Fintype.card X = 2 ^ ((centerOfDistances X).ncard - 1)\n\n-- Weak similarity X → Y: a bijection Φ together with a strictly increasing map of\n-- distance sets f with d(Φx,Φy) = f(d(x,y)); equivalently a bijection that\n-- preserves the strict order of distances between pairs.\ndef WeaklySimilar (X Y : Type) [MetricSpace X] [MetricSpace Y] : Prop :=\n  ∃ Φ : X ≃ Y, ∀ x y x' y' : X,\n    dist x y < dist x' y' ↔ dist (Φ x) (Φ y) < dist (Φ x') (Φ y')\n\n-- Section 6 consequence (Conjecture 4.2 of Dovgoshey--Rovenska, arXiv:2603.25850):\n-- for an MCD space X and a finite ultrametric space Y, Y is MCD with |Y| = |X|\n-- iff X and Y are weakly similar.\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [MetricSpace X] [Fintype X] [IsUltrametricDist X] [Nonempty X]\n    (Y : Type) [MetricSpace Y] [Fintype Y] [IsUltrametricDist Y] [Nonempty Y],\n    IsMCD X →\n      ((IsMCD Y ∧ Fintype.card Y = Fintype.card X) ↔ WeaklySimilar X Y)\n",
+    "state": "preparing",
+    "target_digest": "c2757627fed371768157fae443c9bd91ba2e747388f19ca539255b36a7817fd4"
+  },
+  "target_id": "proposition"
+}
